@@ -1,4 +1,6 @@
-// Task 1
+// =====================================================================
+//                            TASK 1
+// =====================================================================
 def dayOfWeekToNumber(day: String) = day match {
   case "Monday" => 1
   case "Tuesday" => 2
@@ -13,7 +15,11 @@ dayOfWeekToNumber("Monday")
 dayOfWeekToNumber("Sunday")
 dayOfWeekToNumber("asdf")
 
-// Task 2
+
+
+// =====================================================================
+//                            TASK 2 - v1
+// =====================================================================
 def numberToDayOfWeek(n: Int) = n match {
   case 1 => "Monday"
   case 2 => "Tuesday"
@@ -29,7 +35,9 @@ numberToDayOfWeek(5)
 numberToDayOfWeek(7)
 numberToDayOfWeek(8)
 
-// Task 2 v2
+// =====================================================================
+//                            TASK 2 - v2
+// =====================================================================
 def numbersOfWeeks(aInt: Int): String = aInt match {
   case 1 => "Monday"
   case 2 => "Tuesday"
@@ -52,7 +60,10 @@ numbersOfWeeks(123123) == "Error"
 numbersOfWeeks(5235345) == "Error"
 
 
-// Task 3
+
+// =====================================================================
+//                            TASK 3
+// =====================================================================
 def monthToNumber(month: String) = month match {
   case "January" => 1
   case "February" => 2
@@ -72,7 +83,11 @@ monthToNumber("January")
 monthToNumber("December")
 monthToNumber("asdf")
 
-// Task 4
+
+
+// =====================================================================
+//                            TASK 4
+// =====================================================================
 def numberToMonth(n: Int) = n match {
   case 1 => ("January", "Jan.")
   case 2 => ("February", "Feb.")
@@ -94,7 +109,10 @@ numberToMonth(3)
 numberToMonth(12)
 numberToMonth(0)
 
-// Task 5
+
+// =====================================================================
+//                            TASK 5
+// =====================================================================
 def millisecondsToDays(n: Long) = {
   val fraction = n % 1000
   val allseconds = n / 1000
@@ -108,13 +126,22 @@ def millisecondsToDays(n: Long) = {
 }
 millisecondsToDays(98423756)
 
-// Task 6
+
+
+
+// =====================================================================
+//                            TASK 6
+// =====================================================================
+
+// not
 def not(a: Boolean) = a match {
   case true => false
   case false => true
 }
+
 not(true)
 
+// and
 def and(a: Boolean, b: Boolean) = (a, b) match {
   case (true, true) => true
   case _ => false
@@ -123,44 +150,67 @@ def and(a: Boolean, b: Boolean) = (a, b) match {
 and(true, false)
 and(true, true)
 
+
+// or
 def or(a: Boolean, b: Boolean) = (a, b) match {
   case (false, false) => false
   case _ => true
 }
+
 or(false, false)
 or(false, true)
 or(true, false)
 or(true, true)
 
+
+// xor
 def xor(a: Boolean, b: Boolean) = or(and(a, not(b)), and(not(a), b))
+
 xor(false, false)
 xor(false, true)
 xor(true, false)
 xor(true, true)
 
+// implies
 def implies(a: Boolean, b: Boolean) = or(not(a), b)
+
 implies(false, false)
 implies(false, true)
 implies(true, false)
 implies(true, true)
 
-// Task 7
+
+
+// =====================================================================
+//                            TASK 7
+// =====================================================================
+
+// min
 def min(a: Int, b: Int) = {
   if (a < b) a else b
 }
+
+// max
 def max(a: Int, b: Int) = {
   if (a > b) a else b
 }
+
+// minmax
 def minmax(a: Int, b: Int, c: Int, d: Int) = {
   val minNumber = min(a, min(b, min(c, d)))
   val maxNumber = max(a, max(b, max(c, d)))
   (minNumber, maxNumber)
 }
+
 minmax(1, 2, 3, 4)
 minmax(2, 1, 4, 3)
 minmax(4, 3, 2, 1)
 
-// Task 8
+
+
+// =====================================================================
+//                            TASK 8
+// =====================================================================
 def firstChars(a: String, b: String, c: String, d: String) = {
   val a1 = if (a.isEmpty) "" else a.charAt(0).toString
   val b1 = if (b.isEmpty) "" else b.charAt(0).toString
@@ -168,5 +218,6 @@ def firstChars(a: String, b: String, c: String, d: String) = {
   val d1 = if (d.isEmpty) "" else d.charAt(0).toString
   s"$a1$b1$c1$d1"
 }
+
 firstChars("ab", "cd", "", "ed")
 firstChars("The", "quick", "brown", "fox")

@@ -1,6 +1,10 @@
-// Task 1
+// =====================================================================
+//                            TASK 1 - teacher solution
+// =====================================================================
 abstract class BinaryTree
+
 case class Leaf(value: Int) extends BinaryTree
+
 case class Node(left: BinaryTree, right: BinaryTree) extends BinaryTree
 
 def leafSum(tree: BinaryTree): Int = tree match {
@@ -22,9 +26,14 @@ leafSum(btree)
 val btree1 = Node(null, Leaf(3))
 leafSum(btree1)
 
-// Task 2
+
+// =====================================================================
+//                            TASK 2 - teacher solution
+// =====================================================================
 sealed abstract class Tree
+
 case class Leaf1(value: Int) extends Tree
+
 case class Node1(children: List[Tree]) extends Tree
 
 def leafSum1(tree: Tree): Int = tree match {
@@ -32,6 +41,7 @@ def leafSum1(tree: Tree): Int = tree match {
   case null => 0
   case Node1(children) => children.map(x => leafSum1(x)).sum
 }
+
 val tree = Leaf1(2)
 leafSum1(tree)
 val tree1 = Node1(List(null))
@@ -44,7 +54,9 @@ val tree5 = Node1(List(tree3, Leaf1(6), tree4))
 leafSum1(tree5)
 leafSum1(Node1(List()))
 
-// Task 3
+// =====================================================================
+//                            TASK 3 - teacher solution
+// =====================================================================
 case class Node2(op: Char, left: BinaryTree, right: BinaryTree) extends BinaryTree
 
 def eval(tree: BinaryTree): Option[Int] = tree match {
@@ -56,6 +68,7 @@ def eval(tree: BinaryTree): Option[Int] = tree match {
   case Node2('/', left, right) => for { a <- eval(left); b <- eval(right) } yield a / b
   case _ => None
 }
+
 val tree6 = Leaf(2)
 eval(tree6) == Some(2)
 eval(null) == None
@@ -81,7 +94,9 @@ eval(tree15) == None
 val tree16 = Node2('*', tree7, tree12)
 eval(tree16) == Some(40)
 
-// Task 4
+// =====================================================================
+//                            TASK 4 - teacher solution
+// =====================================================================
 trait Odered[A]{
   def compare(a: A): Int
   def <(a: A) = compare(a) < 0
@@ -91,9 +106,11 @@ trait Odered[A]{
 }
 
 class Point2D(val x: Int, val y: Int)
+
 class OrderedPoint2D(x: Int, y: Int) extends Point2D(x, y) with Ordered[Point2D]{
   override def compare(that: Point2D) = if (x != that.x) x - that.x else y - that.y
 }
+
 val p1 = new OrderedPoint2D(1,3)
 val p2 = new OrderedPoint2D(1,4)
 p1 < p2
@@ -103,9 +120,11 @@ p1 < p3
 p1 <= p3
 
 class Point3D(val x: Int, val y: Int, val z: Int)
+
 class OrderedPoint3D(x: Int, y: Int, z: Int) extends Point3D(x, y, z) with Ordered[Point3D]{
   override def compare(that: Point3D) =  if (x != that.x) x - that.x else if (y != that.y) y - that.y else z - that.z
 }
+
 val p4 = new OrderedPoint3D(1, 2, 3)
 val p5 = new OrderedPoint3D(2, 2, 2)
 val p6 = new OrderedPoint3D(1, 3, 3)

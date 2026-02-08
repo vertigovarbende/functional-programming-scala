@@ -1,6 +1,8 @@
 import scala.annotation.tailrec
 
-// Task 1 - v1: count down from n to 0
+// =====================================================================
+// TASK 1 - v1: count down from n to 0
+// =====================================================================
 def separate(n: Int): String = {
   @tailrec
   def loop (n: Int, acc: String): String = {
@@ -18,7 +20,9 @@ separate(-3) == "3 2 1 0"
 separate(-5) == "5 4 3 2 1 0"
 
 
-// Task 1 - v2: count down from n to 0
+// =====================================================================
+// TASK 1 - v2: count down from n to 0
+// =====================================================================
 def countDown(n: Int) = {
   @tailrec
   def loop (n: Int, acc: String): String = n match {
@@ -33,7 +37,10 @@ countDown(1) == "1 0"
 countDown(5) == "5 4 3 2 1 0"
 
 
-// Task 2 - v1: check whether a string is a palindrome
+
+// =====================================================================
+// TASK 2 - v1: check whether a string is a palindrome
+// =====================================================================
 def palindrome(aString: String): Boolean = {
   @tailrec
   def loop (aString: String, bString: String, acc: Int): Boolean = {
@@ -53,7 +60,10 @@ palindrome("abba") == true
 palindrome("abca") == false
 
 
-// Task 2 - v2: check whether a string is a palindrome
+// =====================================================================
+// TASK 2 - v2: check whether a string is a palindrome
+// =====================================================================
+@tailrec
 def checkPalindrome(s: String): Boolean = s match {
   case "" => true
   case s if s.length == 1 => true
@@ -69,7 +79,9 @@ checkPalindrome("abba") == true
 checkPalindrome("abca") == false
 
 
-// Task 3 - v1: sum the digits of a number
+// =====================================================================
+// TASK 3 - v1: sum the digits of a number
+// =====================================================================
 def sumDigit(n: Int): Int = {
   @tailrec
   def loop(n: Int, acc: Int): Int = n match {
@@ -87,8 +99,11 @@ sumDigit(1024) == 7
 sumDigit(-10) == 1
 
 
-// Task 3 - v2: sum the digits of a number
+// =====================================================================
+// TASK 3 - v2: sum the digits of a number
+// =====================================================================
 def sumOfDigits(n: Int) = {
+  @tailrec
   def loop(n: Int, acc: Int): Int = n match {
     case 0 => acc
     case n if n < 0 => loop(-n, acc)
@@ -106,7 +121,10 @@ sumOfDigits(654321) == 21
 sumOfDigits(-1) == 1
 sumOfDigits(-15) == 6
 
-// Task 4 - v1: reverse digits of number 143 => 431
+
+// =====================================================================
+// TASK 4 - v1: reverse digits of number 143 => 431
+// =====================================================================
 def reverseDigit(n: Int): String = {
 
   def loop(n: Int, acc: Int): String = n match {
@@ -128,7 +146,9 @@ reverseDigit(10) == "01" // ???
 reverseDigit(341) == "143"
 reverseDigit(-341) == "-143" // ???
 
-// Task 4 - v2: reverse digits of number 143 => 431
+// =====================================================================
+// TASK 4 - v2: reverse digits of number 143 => 431
+// =====================================================================
 def reverseDigits(n: Int) = {
   @tailrec
   def loop(n: Int, acc: String): String = n match {
@@ -150,7 +170,9 @@ reverseDigits(-341) == "-143"
 
 
 
-// Task 5 - v1: count a char in a string
+// =====================================================================
+// TASK 5 - v1: count a char in a string
+// =====================================================================
 def howMany(aString: String, aChar: Char): Int = {
   @tailrec
   def loop(aString: String, aChar: Char, acc: Int, i: Int): Int = aString match {
@@ -168,7 +190,9 @@ howMany("Erdem", 'e') == 2
 howMany("AbAacd", 'a') == 3
 
 
-// Task 5 - v2: count a char in a string
+// =====================================================================
+// TASK 5 - v2: count a char in a string
+// =====================================================================
 def howMany2(aString: String, aChar: Char): Int = {
   @tailrec
   def loop(aString: String, aChar: Char, acc: Int): Int = aString match {
@@ -185,7 +209,9 @@ howMany2("a", 'b') == 0
 howMany2("ababaa", 'a') == 4
 
 
-// Task 5 - v3: count a char in a string
+// =====================================================================
+// TASK 5 - v3: count a char in a string
+// =====================================================================
 def countChar(s: String, c: Char) = {
   @tailrec
   def loop(s: String, c: Char, acc: Int): Int = s match {
@@ -202,7 +228,9 @@ countChar("ababaa", 'a') == 4
 
 
 
-// Task 6 - v1: convert decimal number to binary
+// =====================================================================
+// TASK 6 - v1: convert decimal number to binary
+// =====================================================================
 def decimalToBinary(n: Int ) = {
   @tailrec
   def loop(n: Int, acc: String): String = n match {
@@ -221,9 +249,11 @@ decimalToBinary(-1) == "-1"
 decimalToBinary(-31) == "-11111"
 
 
-// it is hard aq ???
 
-// Task 7 - v1: create string with all substrings of given length of s separated by space
+// it is hard aq ???
+// =====================================================================
+// TASK 7 - v1: create string with all substrings of given length of s separated by space
+// =====================================================================
 def allSubstringsWithLength(s: String, n: Int) = {
   @tailrec
   def loop(s: String, n: Int, acc: String, index: Int): String = index match {
@@ -253,6 +283,7 @@ def allSubstrings(s: String) = {
   }
   loop(s, "", 1).trim
 }
+
 allSubstrings("") == ""
 allSubstrings("a") == "a"
 allSubstrings("ab") == "a b ab"

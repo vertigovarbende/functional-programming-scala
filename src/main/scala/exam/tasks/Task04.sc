@@ -1,12 +1,15 @@
   def isPrime(n: Int): Boolean = {
+
     def loop(n: Int, acc: Int): Boolean = n match {
       case n if n == acc => true
       case n if n % acc == 0 => false
       case _ => loop(n, acc + 1)
     }
+
     if (n < 2) false
     else if (n == 2) true
     else loop (n, 2)
+
   }
 
   def findSmallestPrime(a: Int, b: Int): Option[Int] = ???

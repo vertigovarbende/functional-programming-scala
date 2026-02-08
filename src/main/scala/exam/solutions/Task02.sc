@@ -1,9 +1,14 @@
+import scala.annotation.tailrec
+
 def checkFilter(a: Int, b: Int, f: Int => Boolean): Boolean = {
+
+  @tailrec
   def loop(a: Int, b: Int, f: Int => Boolean, acc: Int, i: Int): Boolean = i match {
     case i if acc >= 2 => true
     case i if i > b && acc < 2 => false
     case i if f(i) => loop(a, b, f, acc + 1, i + 1)
     case _ => loop(a, b, f, acc, i + 1)
+
   }
 
   loop(a, b, f, 0, a)

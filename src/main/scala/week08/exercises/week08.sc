@@ -1,5 +1,8 @@
+import scala.annotation.tailrec
 
-// Task 1
+// =====================================================================
+//                            TASK 1
+// =====================================================================
 def dayOfWeekToNumber(day: String) = day match {
   case "Monday" => Some(1)
   case "Tuesday" => Some(2)
@@ -28,7 +31,10 @@ dayOfWeekToNumber1("Monday") == Right(1)
 dayOfWeekToNumber1("Sunday") == Right(7)
 dayOfWeekToNumber1("asdf") == Left("invalid string")
 
-// Task 2
+
+// =====================================================================
+//                            TASK 2
+// =====================================================================
 def numberToMonth(n: Int) = n match {
   case 1 => Some("January", "Jan.")
   case 2 => Some("February", "Feb.")
@@ -69,22 +75,34 @@ numberToMonth1(3) == Right(("March","Mar."))
 numberToMonth1(12) == Right(("December","Dec."))
 numberToMonth1(0) == Left("invalid number")
 
-// Task 3
+
+
+// =====================================================================
+//                            TASK 3
+// =====================================================================
+// seninde aq
 def mean(xs: List[Double]): Option[Double] =
   if (xs.isEmpty) None
   else Some(xs.sum / xs.length)
+
 def variance(xs: List[Double]): Option[Double] =
   for {
     m <- mean(xs)
     zs <- Some(xs.map(y => (y - m)*(y - m)))
   } yield zs.sum
+
+
 variance(List(1, 2, 3)) == Some(2.0)
 variance(List()) == None
 variance(List(1)) == Some(0.0)
 variance(List(0, 1)) == Some(0.5)
 
-// Task 4
+
+// =====================================================================
+//                            TASK 4
+// =====================================================================
 def prime(n: Int): Boolean = {
+  @tailrec
   def loop(n: Int, acc: Int): Boolean = n match {
     case n if n == acc => true
     case n if n % acc == 0 => false
@@ -95,19 +113,28 @@ def prime(n: Int): Boolean = {
   else if (n == 2) true
   else loop(n, 2)
 }
+
+@tailrec
 def smallestPrime(a: Int, b: Int): Option[Int] = a match {
   case a if a >= b => None
   case a if prime(a) => Some(a)
   case _ => smallestPrime(a + 1, b)
 }
+
 smallestPrime(2, 2) == None
 smallestPrime(2, 3) == Some(2)
 smallestPrime(4, 16) == Some(5)
 smallestPrime(14, 16) == None
 smallestPrime(40, 50) == Some(41)
 
-// Task 5
+
+
+
+// =====================================================================
+//                            TASK 5
+// =====================================================================
 def primesList(xs: List[Int]): List[Option[Int]] = {
+  @tailrec
   def loop(xs: List[Int], acc: List[Option[Int]]): List[Option[Int]] = xs match {
     case Nil => acc
     case y :: Nil => acc
@@ -120,11 +147,14 @@ def primesList(xs: List[Int]): List[Option[Int]] = {
     case _ => loop(xs, Nil)
   }
 }
+
+
 primesList(List()) == List(None)
 primesList(List(3)) == List(None)
 primesList(List(4, 6)) == List(Some(5))
 primesList(List(4, 6, 10)) == List(Some(7), Some(5))
 primesList(List(4, 14, 16)) == List(None, Some(5))
+
 def primesSum(xs: List[Int]): Option[Int] = {
   val ys = primesList(xs)
   if (ys.contains(None)) None
@@ -137,25 +167,42 @@ primesSum(List(4, 6, 10)) == Some(12)
 primesSum(List(4, 14, 16)) == None
 primesSum(List(16, 20, 25, 30)) == Some(69)
 
-// Task 6
+
+
+// =====================================================================
+//                            TASK 6
+// =====================================================================
 def map2[A, B, C](a: Option[A], b: Option[B])(f: (A, B) => C): Option[C] =
   for{
     aa <- a
     bb <- b
   } yield f(aa, bb)
+
+
 map2(Some(5), Some(7))((a, b) => a + b)
 map2[Int, Int, Int](Some(5), None)((a, b) => a + b)
 map2(Some("abc"), Some("def"))((a, b) => a + b)
 
-// Task 7
+
+
+// =====================================================================
+//                            TASK 7
+// =====================================================================
+
 def sequence[A](a: List[Option[A]]): Option[List[A]] =
-a.foldRight(Option(List[A]()))((x, xs) => map2(x, xs)(_ :: _))
+  a.foldRight(Option(List[A]()))((x, xs) => map2(x, xs)(_ :: _))
+
 sequence(List(Some(2), None, Some(5))) == None
 sequence(List(Some(2), Some(5))) == Some(List(2, 5))
 sequence(List()) == Some(List())
 
-// Task 8
+
+
+// =====================================================================
+//                            TASK 8
+// =====================================================================
 def traverse[A, B](a: List[A])(f: A => Option[B]): Option[List[B]] =
   sequence(a map f)
+
 traverse(List(1, 2))(x => Some(2 * x)) == Some(List(2, 4))
 traverse(List(1, 2))(x => if (x >= 2) Some(x) else None) == None

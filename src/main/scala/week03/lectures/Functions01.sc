@@ -123,7 +123,7 @@ myPredicate(3) // false
 myPredicate(5) // false
 myPredicate(8) // true
 
-// mySolution with another way i tought
+// mySolution with another way i taught
 
 val myPredicate2: (Int => Boolean) = new (Int => Boolean) {
   override def apply(a: Int): Boolean = {

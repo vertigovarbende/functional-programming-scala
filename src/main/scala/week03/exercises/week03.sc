@@ -1,6 +1,8 @@
 import scala.annotation.tailrec
 
-// Task 1 - v1
+// =====================================================================
+//                            TASK 1 - v1
+// =====================================================================
 def factorial(n: Int): Int = {
   @tailrec
   def fact(n: Int, acc: Int): Int = {
@@ -18,8 +20,11 @@ factorial(0) == 1
 factorial(-1) == -1
 factorial(-5) == -1
 
-// Task 1 - v2
+// =====================================================================
+//                            TASK 1 - v2
+// =====================================================================
 def factorial(n: Int): Int = {
+  @tailrec
   def loop(n: Int,  acc: Int): Int = n match {
     case n if n < 0 => -1
     case 0 => acc
@@ -35,7 +40,10 @@ factorial(2) == 2
 factorial(4) == 24
 
 
-// Task 2 - v1
+
+// =====================================================================
+//                            TASK 2 - v1
+// =====================================================================
 // tail-recursive func
 def isPrime(n: Int): Boolean = {
   @tailrec
@@ -56,8 +64,11 @@ isPrime(11) == true
 isPrime(-5) == true
 isPrime(-13) == true
 
-// Task 2 - v2
+// =====================================================================
+//                            TASK 2 - v2
+// =====================================================================
 def isPrime2(n: Int): Boolean = {
+  @tailrec
   def helper(n: Int, i: Int): Boolean = n match {
     case n if(i == n) => true
     case n if (n % i == 0) => false
@@ -78,8 +89,11 @@ isPrime2(11) == true
 isPrime2(-5) == true
 isPrime2(-13) == true
 
-// Task 2 - v3
+// =====================================================================
+//                            TASK 2 - v3
+// =====================================================================
 def prime(n: Int): Boolean = {
+  @tailrec
   def loop(n: Int, acc: Int): Boolean = n match {
     case n if n == acc => true
     case n if n % acc == 0 => false
@@ -104,7 +118,11 @@ prime(32)
 prime(31)
 
 
-// Task 3 - v1
+
+
+// =====================================================================
+//                            TASK 3 - v1
+// =====================================================================
 def countsPrime(n: Int): Int = {
   @tailrec
   def isPrime(n: Int, i: Int): Boolean = {
@@ -135,9 +153,11 @@ countsPrime(-40) == 12
 countsPrime(-5) == 3
 countsPrime(-2) == 1
 
-
-// Task 3 - v2
+// =====================================================================
+//                            TASK 3 - v2
+// =====================================================================
 def countPrimeNumbers(n: Int): Int = {
+  @tailrec
   def loop(n: Int, acc: Int): Int = n match {
     case n if n <= 1 => acc
     case n if prime(n) => loop(n - 1, acc + 1)
@@ -157,7 +177,11 @@ countPrimeNumbers(16)
 countPrimeNumbers(40)
 
 
-// Task 4 - v1
+
+
+// =====================================================================
+//                            TASK 4 - v1
+// =====================================================================
 // tail-recursive
 def findSum(a: Int): (Int, Int) = {
   @tailrec
@@ -166,7 +190,7 @@ def findSum(a: Int): (Int, Int) = {
     else if (n % i == 0) false
     else isPrime(n, i + 1)
   }
-
+  @tailrec
   def loop(n: Int, x: Int): (Int, Int) = {
     if (isPrime(x, 2) && isPrime(n - x, 2)) (x, n - x)
     else loop(n, x + 1)
@@ -180,8 +204,11 @@ def findSum(a: Int): (Int, Int) = {
 findSum(8)
 
 
-// Task 4 - v2
+// =====================================================================
+//                            TASK 4 - v2
+// =====================================================================
 def findPrimNumberDecomposition(n: Int): (Int, Int) = {
+  @tailrec
   def loop(n: Int, acc: Int): (Int, Int) =
     if (prime(acc) && prime(n - acc)) (acc, n - acc)
     else loop(n, acc + 1)
@@ -201,7 +228,11 @@ findPrimNumberDecomposition(1030)
 
 
 
-// Task 5 - v1
+
+// =====================================================================
+//                            TASK 5 - v1
+// =====================================================================
+@tailrec
 def gcd(a: Int, b: Int): Int = if (b == 0) a else gcd(b, a % b)
 
 gcd(2, 2)
@@ -213,7 +244,10 @@ gcd(3, -3)
 gcd(-48, 36)
 
 
-// Task 6 - v1
+
+// =====================================================================
+//                            TASK 6 - v1
+// =====================================================================
 @tailrec
 def powerOfTwo(n: Int): Boolean = {
   if (n < 1) false
@@ -230,7 +264,9 @@ powerOfTwo(4) == true
 powerOfTwo(12) == false
 powerOfTwo(16) == true
 
-// Task 6 - v2
+// =====================================================================
+//                            TASK 6 - v2
+// =====================================================================
 @tailrec
 def powerOf2(n: Int): Boolean = n match {
   case n if n < 1 => false
@@ -248,8 +284,10 @@ powerOf2(12)
 powerOf2(16)
 
 
-// Task 7 - v1
-// toplamı veriyor bu
+// =====================================================================
+//                            TASK 7 - v1
+// =====================================================================
+// toplamı veriyor bu aq
 def divisors(n: Int): Int = {
   @tailrec
   def loop(n: Int, i: Int, acc: Int): Int = {
@@ -267,7 +305,7 @@ divisors(6) ==  12 // 1 + 2 + 3 + 6
 divisors(0) == 0 // 1 + 2 + 3 + 6
 
 
-// asıl hali
+// asıl hali böyle sanırım. bir ara tekrardan bak buna
 def countsDivisors(n: Int): Int = {
   @tailrec
   def loop(n: Int, i: Int, acc: Int): Int = {
@@ -292,7 +330,9 @@ countsDivisors(-13) == 2
 countsDivisors(0) == 0
 
 
-// Task 7 - v2
+// =====================================================================
+//                     TASK 7 - v2 - teacherSolution galiba
+// =====================================================================
 def numberOfDivisors(n: Int): Int = {
   def isDivisor(n: Int, a: Int) = n % a == 0
   @tailrec
@@ -315,8 +355,9 @@ numberOfDivisors(15)
 numberOfDivisors(432)
 numberOfDivisors(432 * 432 * 432)
 
-
-// Task 8 - v1
+// =====================================================================
+//                            TASK 8 - v1
+// =====================================================================
 def findSmallestNumber(): Int = {
   @tailrec
   def loop(acc: Int): Int =
